@@ -1,0 +1,30 @@
+#Nombre:Tatiana Mera
+#Grupo:213022_413
+#Solucion al problema 3 manejo de inventario
+inventario = [
+    [101, "Cuadernos", 3, 10],
+    [102, "Lápices", 15, 10],
+    [103, "Borradores", 2, 5],
+    [104, "Marcadores", 8, 8],
+    [105, "Reglas", 1, 4]
+]
+def calcular_pedido(stock_actual, stock_minimo):
+    # Si el stock actual es menor al mínimo
+    if stock_actual < stock_minimo:
+        # Se calcula la diferencia
+        cantidad = stock_minimo - stock_actual
+    # Si el stock es suficiente
+    else:
+        cantidad = 0
+    return cantidad
+print("LISTA DE PEDIDOS")
+print("-------------------------")
+for articulo in inventario:
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+    pedido = calcular_pedido(stock_actual, stock_minimo)
+    print("Artículo:", nombre)
+    print("Cantidad a pedir:", pedido)
+    print("-------------------------")
